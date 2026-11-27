@@ -1,8 +1,7 @@
 import { useEffect, useState } from "react";
-
 import { useNavigate } from "react-router-dom";
-
 import { api } from "../lib/api";
+import RandomSeasonal from "../components/RandomSeasonal";
 
 function Admin() {
   const navigate = useNavigate();
@@ -170,7 +169,8 @@ function Admin() {
   }
 
   return (
-    <section className="min-h-screen bg-gray-100 py-12">
+    <section className="min-h-screen bg-gray-100 py-12 relative">
+      <RandomSeasonal />
 
       <div className="
         w-[90%] max-w-[1100px]
@@ -178,28 +178,21 @@ function Admin() {
       ">
 
         {/* Dashboard Heading */}
-
         <div className="mb-10">
-
           <h1 className="
             text-3xl md:text-4xl
             font-bold
-            text-red-900
+            text-[#2d0f3f]
           ">
             Admin Dashboard
           </h1>
-
           <p className="text-gray-600 mt-2">
-            Manage customer testimonials for
-            Campire Cooking.
+            Manage customer testimonials for Campire Cooking.
           </p>
-
         </div>
 
         {/* Feedback Messages */}
-
         {notice && (
-
           <div
             role="status"
             className="
@@ -245,7 +238,7 @@ function Admin() {
           <h2 className="
             text-2xl
             font-bold
-            text-red-900
+            text-[#2d0f3f]
             mb-6
           ">
             {editingId
@@ -338,8 +331,7 @@ function Admin() {
                 type="submit"
                 disabled={saving}
                 className="
-                  bg-red-900
-                  hover:bg-red-800
+                  hover:bg-[#aa5dc6] bg-[#2d0f3f]
                   text-white
                   font-semibold
                   px-6 py-3
@@ -392,13 +384,13 @@ function Admin() {
             <h2 className="
               text-2xl
               font-bold
-              text-red-900
+              text-[#2d0f3f]
             ">
               Customer Testimonials
             </h2>
 
             <span className="
-              bg-red-900
+              bg-[#2d0f3f]
               text-white
               px-4 py-2
               rounded-full
@@ -436,7 +428,7 @@ function Admin() {
                     rounded-xl
                     shadow-sm
                     border-l-4
-                    border-red-900
+                    border-[#2d0f3f]
                   "
                 >
 
@@ -460,7 +452,7 @@ function Admin() {
 
                       <p className="
                         font-bold
-                        text-red-900
+                        text-gray-600
                       ">
                         {testimonial.name}
                       </p>

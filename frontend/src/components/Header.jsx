@@ -57,10 +57,6 @@ function Header() {
       isActive ? "text-yellow-500" : "text-white hover:text-yellow-300"
     }`;
 
-  // const getLinkStyle = ({ isActive }) =>
-  //   `transition-colors duration-300 ${
-  //     isActive ? "text-yellow-500" : "hover:text-yellow-300"
-  //   }`;
   return (
     <>
       <header>
@@ -92,7 +88,7 @@ function Header() {
                 <button
                   type="button"
                   onClick={() => setShowLogin(true)}
-                  className="bg-yellow-400 hover:bg-yellow-300 text-red-900 font-bold px-5 py-2 rounded-md transition-colors"
+                  className="bg-[#adebb3] text-gray-500 hover:bg-green-600 hover:text-[#d3d3ff] font-bold px-5 py-1 rounded-md transition-colors"
                 >
                   Login
                 </button>
@@ -107,11 +103,11 @@ function Header() {
                     onClick={handleLogout}
                     disabled={loggingOut}
                     className="
-                      bg-white
-                      hover:bg-gray-200
-                      text-red-900
+                      bg-[#adebb3] text-gray-500
+                      hover:text-gray-200
+                      hover:bg-red-900
                       font-bold
-                      px-4 py-2
+                      px-5 py-1
                       rounded-md
                     "
                   >
@@ -128,6 +124,7 @@ function Header() {
         <LoginModal
           onClose={() => setShowLogin(false)}
           onLoginSuccess={handleLoginSuccess}
+          className="backdrop-brightness-50"
         />
       )}
     </>

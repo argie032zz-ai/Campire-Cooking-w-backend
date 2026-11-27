@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { api } from "../lib/api";
+import RandomSeasonal from "./RandomSeasonal";
 
 function LoginModal({ onClose, onLoginSuccess }) {
   const [username, setUsername] = useState("");
@@ -15,16 +16,11 @@ function LoginModal({ onClose, onLoginSuccess }) {
     setLoading(true);
 
     try {
-      const result = await api.login(
-        username,
-        password
-      );
+      const result = await api.login(username, password);
 
       onLoginSuccess(result.admin);
-
     } catch (error) {
       setError(error.message);
-
     } finally {
       setLoading(false);
     }
@@ -32,18 +28,13 @@ function LoginModal({ onClose, onLoginSuccess }) {
 
   return (
     <div
-      className="
-        fixed inset-0 z-50
-        flex items-center justify-center
-        p-4 modal-backdrop
-      "
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#2d0f3f] bg-opacity-50"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) {
           onClose();
         }
       }}
     >
-
       <div
         role="dialog"
         aria-modal="true"
@@ -58,8 +49,7 @@ function LoginModal({ onClose, onLoginSuccess }) {
           p-8
           relative
         "
-      >
-
+      > <RandomSeasonal />
         <button
           type="button"
           onClick={onClose}
@@ -75,31 +65,18 @@ function LoginModal({ onClose, onLoginSuccess }) {
         </button>
 
         <div className="text-center mb-6">
-
-          <h2
-            id="login-title"
-            className="text-2xl font-bold text-red-900"
-          >
+          <h2 id="login-title" className="text-2xl font-bold text-[#2d0f3f]">
             Admin Login
           </h2>
 
           <p className="text-gray-500 text-sm mt-2">
             Sign in to manage restaurant testimonials.
           </p>
-
         </div>
 
-        <form
-          onSubmit={handleSubmit}
-          className="space-y-5"
-        >
-
+        <form onSubmit={handleSubmit} className="space-y-5">
           <div>
-
-            <label
-              htmlFor="username"
-              className="block font-semibold mb-2"
-            >
+            <label htmlFor="username" className="block font-semibold mb-2">
               Username
             </label>
 
@@ -108,9 +85,7 @@ function LoginModal({ onClose, onLoginSuccess }) {
               type="text"
               autoComplete="username"
               value={username}
-              onChange={(event) =>
-                setUsername(event.target.value)
-              }
+              onChange={(event) => setUsername(event.target.value)}
               required
               maxLength={100}
               className="
@@ -123,15 +98,10 @@ function LoginModal({ onClose, onLoginSuccess }) {
               "
               placeholder="Enter admin username"
             />
-
           </div>
 
           <div>
-
-            <label
-              htmlFor="password"
-              className="block font-semibold mb-2"
-            >
+            <label htmlFor="password" className="block font-semibold mb-2">
               Password
             </label>
 
@@ -140,9 +110,7 @@ function LoginModal({ onClose, onLoginSuccess }) {
               type="password"
               autoComplete="current-password"
               value={password}
-              onChange={(event) =>
-                setPassword(event.target.value)
-              }
+              onChange={(event) => setPassword(event.target.value)}
               required
               maxLength={200}
               className="
@@ -155,7 +123,6 @@ function LoginModal({ onClose, onLoginSuccess }) {
               "
               placeholder="Enter admin password"
             />
-
           </div>
 
           {error && (
@@ -178,13 +145,11 @@ function LoginModal({ onClose, onLoginSuccess }) {
             disabled={loading}
             className="
               w-full
-              bg-red-900
-              hover:bg-red-800
-              text-white
+              hover:bg-[#aa5dc6] bg-[#2d0f3f] text-white
               font-semibold
               py-3
               rounded-md
-              transition-colors
+              transition-colors duration-300
             "
           >
             {loading ? "Signing in..." : "Login"}
